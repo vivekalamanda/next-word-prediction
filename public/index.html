@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Word Prediction</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Next Word Prediction</h1>
+      <p>Type multiple sentences — tap a suggestion or press <kbd>Tab</kbd>.</p>
+    </header>
+
+    <section class="composer" aria-label="Typing area with next word suggestions">
+      <textarea
+        id="editor"
+        rows="6"
+        placeholder="Start typing here... e.g. My exams are next week. I am going to coll"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      ></textarea>
+
+      <div class="suggestion-bar" id="suggestion-bar" role="listbox" aria-label="Word suggestions">
+        <button type="button" class="suggestion primary" data-idx="0"></button>
+        <button type="button" class="suggestion" data-idx="1"></button>
+        <button type="button" class="suggestion" data-idx="2"></button>
+        <button type="button" class="suggestion" data-idx="3"></button>
+      </div>
+
+      <div class="toolbar">
+        <span class="counts" id="counts">0 sentences · 0 words</span>
+        <div class="actions">
+          <label class="toggle" title="Show confidence percentage for each suggestion">
+            <input type="checkbox" id="show-confidence" checked />
+            <span>Confidence</span>
+          </label>
+          <label class="toggle" title="Automatically learn sentences as you finish them with . ? or !">
+            <input type="checkbox" id="auto-learn" checked />
+            <span>Auto-learn</span>
+          </label>
+          <button type="button" class="btn" id="copy-btn">Copy</button>
+          <button type="button" class="btn" id="clear-btn">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="examples" aria-label="Quick try examples">
+      <span>Try:</span>
+      <button type="button" class="chip" data-text="i am going to coll">College</button>
+      <button type="button" class="chip" data-text="I have a bad fever today. I need to visit the ">Doctor</button>
+      <button type="button" class="chip" data-text="It is raining heavily outside. I should take my ">Rain</button>
+      <button type="button" class="chip" data-text="My exams are starting next week. I am going to ">Exam</button>
+    </div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
